@@ -152,6 +152,10 @@ namespace TitleEdit.PluginServices.Lobby
                 ReloadTitleScreen();
             }
 
+            // disable chara hooks when initializing outside lobby context
+            if (!(LobbyType is GameLobbyType.Title or GameLobbyType.CharaSelect))
+                DisableCharacter();
+
             initComplete = true;
         }
 
@@ -189,6 +193,9 @@ namespace TitleEdit.PluginServices.Lobby
         {
             try
             {
+                // turn on chara hooks and leave on in the lobby context
+                EnableCharacter();
+
                 Services.Log.Debug($"Loading Scene {LobbyType}");
                 Services.Log.Debug($"[CreateSceneDetour] {territoryPath} {territoryId} {p3} {layerFilterKey} {festivals:X} {p6} {contentFinderConditionId}");
                 if (LobbyType is GameLobbyType.Title or GameLobbyType.CharaSelect)
@@ -236,6 +243,11 @@ namespace TitleEdit.PluginServices.Lobby
                         var returnVal = createSceneHook.Original(territoryPath, territoryId, p3, layerFilterKey, festivals, p6, contentFinderConditionId);
                         return returnVal;
                     }
+                }
+                else
+                {
+                    // turn off chara hooks when outside the lobby context
+                    DisableCharacter();
                 }
 
                 if (lastSceneType == GameLobbyType.CharaSelect)
