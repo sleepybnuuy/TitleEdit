@@ -60,6 +60,21 @@ namespace TitleEdit.PluginServices.Lobby
             charSelectWorldPreviewEventHandlerHook = Hook<CharSelectWorldPreviewEventHandlerDelegate>("E8 ?? ?? ?? ?? 49 8B CF E8 ?? ?? ?? ?? 41 0F B6 87", CharSelectWorldPreviewEventHandlerDetour);
         }
 
+        private void DisableCharacter()
+        {
+            updateCharaSelectDisplayHook.Disable();
+            createBattleCharacterHook.Disable();
+            setCharSelectCurrentWorldHook.Disable();
+            charSelectWorldPreviewEventHandlerHook.Disable();
+        }
+        private void EnableCharacter()
+        {
+            updateCharaSelectDisplayHook.Enable();
+            createBattleCharacterHook.Enable();
+            setCharSelectCurrentWorldHook.Enable();
+            charSelectWorldPreviewEventHandlerHook.Enable();
+        }
+
         // Called every frame and is responsible for switching out currently selected character
         private void UpdateCharaSelectDisplayDetour(nint agentLobby, int p2, byte p3)
         {
